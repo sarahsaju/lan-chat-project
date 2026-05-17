@@ -250,6 +250,96 @@ export default function SmartLANProjectWebsite() {
           </div>
         </div>
       </section>
+      {/* Pseudocode */}
+<section className="px-6 py-16 bg-slate-900/40 border-y border-slate-800">
+  <div className="max-w-7xl mx-auto">
+    <h2 className="text-4xl font-bold text-center mb-12">
+      Algorithm / Pseudocode
+    </h2>
+
+    <div className="grid lg:grid-cols-2 gap-8">
+
+      {/* Server Pseudocode */}
+      <div className="bg-black rounded-3xl p-8 border border-slate-700 shadow-2xl overflow-auto">
+        <h3 className="text-2xl font-bold text-cyan-400 mb-6">
+          Server-Side Logic
+        </h3>
+
+        <pre className="text-green-400 text-sm leading-7 whitespace-pre-wrap">
+{`START SERVER
+
+Create TCP socket
+Bind socket to HOST and PORT
+Start listening for client connections
+
+WHILE server is active:
+    Accept new client connection
+    Store client in active client list
+
+    Send previous chat history to new client
+
+    Create separate thread for client
+
+THREAD FUNCTION:
+    WHILE client connected:
+        Receive message/file from client
+
+        IF message received:
+            Add timestamp
+            Save to chat history
+            Broadcast to all connected clients
+
+        IF file received:
+            Save file locally
+            Broadcast file to clients
+
+    Remove disconnected client
+END`}
+        </pre>
+      </div>
+
+      {/* Client Pseudocode */}
+      <div className="bg-black rounded-3xl p-8 border border-slate-700 shadow-2xl overflow-auto">
+        <h3 className="text-2xl font-bold text-emerald-400 mb-6">
+          Client-Side Logic
+        </h3>
+
+        <pre className="text-green-400 text-sm leading-7 whitespace-pre-wrap">
+{`START CLIENT
+
+Input server IP address
+Input username
+
+Connect to server
+
+Create GUI chat window
+
+START receive thread:
+    WHILE connected:
+        Receive message/file
+
+        IF message:
+            Display in chat area
+
+        IF file:
+            Save file locally
+
+WHEN user sends message:
+    Send message to server
+
+WHEN user sends file:
+    Read file data
+    Send file to server
+
+WHEN user exits:
+    Disconnect from server
+END`}
+        </pre>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* How to Run */}
       <section className="px-6 py-16 relative z-10">
