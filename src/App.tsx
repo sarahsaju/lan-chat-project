@@ -183,10 +183,9 @@ export default function SmartLANProjectWebsite() {
           <div className="inline-block text-[0.65rem] tracking-[0.18em] uppercase text-yellow-400 border border-yellow-400/25 px-4 py-1.5 rounded-full mb-5 bg-yellow-400/5">
             Computer Networks Theory Project
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-5 text-slate-100 drop-shadow-[0_0_30px_rgba(234,179,8,0.45)]">
-            Smart Local Collaboration and{" "}
-            <span className="text-yellow-400">File Sharing System</span> using
-            LAN Communication
+          <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-5 text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.12)]">
+            Smart Local Collaboration and File Sharing System using LAN
+            Communication
           </h1>
           <p className="text-lg text-slate-400 leading-relaxed max-w-3xl mx-auto mb-10">
             A software-based local communication platform that enables multiple
