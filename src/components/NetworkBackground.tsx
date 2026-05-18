@@ -1,10 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  Float,
-  OrbitControls,
-  Points,
-  PointMaterial,
-} from "@react-three/drei";
+import { Float, OrbitControls, Points, PointMaterial } from "@react-three/drei";
 
 import * as THREE from "three";
 import { useMemo, useRef } from "react";
@@ -25,20 +20,13 @@ function Stars() {
   useFrame((state) => {
     if (!ref.current) return;
 
-    ref.current.rotation.x =
-      state.clock.elapsedTime * 0.01;
+    ref.current.rotation.x = state.clock.elapsedTime * 0.01;
 
-    ref.current.rotation.y =
-      state.clock.elapsedTime * 0.015;
+    ref.current.rotation.y = state.clock.elapsedTime * 0.015;
   });
 
   return (
-    <Points
-      ref={ref}
-      positions={sphere}
-      stride={3}
-      frustumCulled
-    >
+    <Points ref={ref} positions={sphere} stride={3} frustumCulled>
       <PointMaterial
         transparent
         color="#22d3ee"
@@ -56,8 +44,7 @@ function NetworkLines() {
   useFrame((state) => {
     if (!group.current) return;
 
-    group.current.rotation.y =
-      state.clock.elapsedTime * 0.03;
+    group.current.rotation.y = state.clock.elapsedTime * 0.03;
   });
 
   const lines = useMemo(() => {
@@ -68,27 +55,32 @@ function NetworkLines() {
         new THREE.Vector3(
           (Math.random() - 0.5) * 20,
           (Math.random() - 0.5) * 20,
-          (Math.random() - 0.5) * 20
+          (Math.random() - 0.5) * 20,
         ),
 
         new THREE.Vector3(
           (Math.random() - 0.5) * 20,
           (Math.random() - 0.5) * 20,
-          (Math.random() - 0.5) * 20
+          (Math.random() - 0.5) * 20,
         ),
       ];
 
-      const geometry =
-        new THREE.BufferGeometry().setFromPoints(points);
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
       temp.push(
-        <line key={i} geometry={geometry}>
-          <lineBasicMaterial
-            color="#06b6d4"
-            transparent
-            opacity={0.4}
-          />
-        </line>
+        <primitive
+          key={i}
+          object={
+            new THREE.Line(
+              geometry,
+              new THREE.LineBasicMaterial({
+                color: "#22d3ee",
+                transparent: true,
+                opacity: 0.35,
+              }),
+            )
+          }
+        />,
       );
     }
 
@@ -98,17 +90,9 @@ function NetworkLines() {
   return <group ref={group}>{lines}</group>;
 }
 
-function FloatingNode({
-  position,
-}: {
-  position: [number, number, number];
-}) {
+function FloatingNode({ position }: { position: [number, number, number] }) {
   return (
-    <Float
-      speed={2}
-      rotationIntensity={2}
-      floatIntensity={3}
-    >
+    <Float speed={2} rotationIntensity={2} floatIntensity={3}>
       <mesh position={position}>
         <sphereGeometry args={[0.25, 32, 32]} />
 
@@ -136,14 +120,9 @@ function Packet({
   useFrame((state) => {
     if (!mesh.current) return;
 
-    const t =
-      (state.clock.elapsedTime * speed) % 1;
+    const t = (state.clock.elapsedTime * speed) % 1;
 
-    mesh.current.position.lerpVectors(
-      start,
-      end,
-      t
-    );
+    mesh.current.position.lerpVectors(start, end, t);
   });
 
   return (
@@ -160,11 +139,7 @@ function FogPlane() {
     <mesh position={[0, 0, -8]}>
       <planeGeometry args={[100, 100]} />
 
-      <meshBasicMaterial
-        color="#020617"
-        transparent
-        opacity={0.7}
-      />
+      <meshBasicMaterial color="#020617" transparent opacity={0.7} />
     </mesh>
   );
 }
@@ -173,21 +148,12 @@ export default function NetworkBackground() {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas camera={{ position: [0, 0, 8] }}>
-
         {/* LIGHTING */}
         <ambientLight intensity={0.4} />
 
-        <pointLight
-          position={[5, 5, 5]}
-          intensity={4}
-          color="#22d3ee"
-        />
+        <pointLight position={[5, 5, 5]} intensity={4} color="#22d3ee" />
 
-        <pointLight
-          position={[-5, -5, -5]}
-          intensity={3}
-          color="#9333ea"
-        />
+        <pointLight position={[-5, -5, -5]} intensity={3} color="#9333ea" />
 
         {/* BACKGROUND FOG */}
         <FogPlane />
@@ -225,11 +191,7 @@ export default function NetworkBackground() {
         />
 
         {/* CAMERA */}
-        <OrbitControls
-          enableZoom={false}
-          autoRotate
-          autoRotateSpeed={0.3}
-        />
+        <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.3} />
       </Canvas>
 
       {/* CYBER GRID OVERLAY */}
